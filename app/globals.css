@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+    /* Palette: Tokyo Night — Light Mode */
+    --cp-bg: #E6EAF5;
+    --cp-surface: #FFFFFF;
+    --cp-surface-muted: #DCE2F2;
+    --cp-border: #C5CDE6;
+    --cp-text: #1E243B;
+    --cp-muted: #586182;
+    --cp-accent: #3B5BDB;
+    --cp-accent-2: #7048E8;
+    --cp-safe: #0D9488;
+    --cp-safe-soft: #5EEAD4;
+    --cp-warn: #B45309;
+    --cp-warn-soft: #FDE68A;
+    --cp-danger: #E11D48;
+    --cp-danger-soft: #FDA4AF;
+  }
+
+  .dark {
+    /* Palette: Tokyo Night — Dark Mode (Default) */
+    --cp-bg: #131624;
+    --cp-surface: #1A1E32;
+    --cp-surface-muted: #161A2B;
+    --cp-border: #292E47;
+    --cp-text: #C0CAF5;
+    --cp-muted: #7882A6;
+    --cp-accent: #7AA2F7;
+    --cp-accent-2: #BB9AF7;
+    --cp-safe: #73DACA;
+    --cp-safe-soft: #73DACA;
+    --cp-warn: #E0AF68;
+    --cp-warn-soft: #E0AF68;
+    --cp-danger: #F7768E;
+    --cp-danger-soft: #F7768E;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--cp-bg);
+    color: var(--cp-text);
+  }
+
+  body {
+    background-color: var(--cp-bg);
+    color: var(--cp-text);
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Precision scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 130, 166, 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 130, 166, 0.5);
+}
+
+/* Subtle Tokyo Night dot-matrix backdrop */
+.radar-dot-grid {
+  background-image: radial-gradient(rgba(88, 97, 130, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dark .radar-dot-grid {
+  background-image: radial-gradient(rgba(122, 162, 247, 0.11) 1px, transparent 1px);
+}
+
+@keyframes pulseFlow {
+  0% {
+    stroke-dashoffset: 36;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes radarSweep {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes celebrateBurst {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.8);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.95);
+  }
+}
+
+.animate-pulse-flow {
+  stroke-dasharray: 6 6;
+  animation: pulseFlow 1.6s linear infinite;
+}
+
+.animate-radar-sweep {
+  transform-origin: center;
+  animation: radarSweep 7s linear infinite;
+}
+
+.animate-celebrate {
+  animation: celebrateBurst 2.2s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse-flow,
+  .animate-radar-sweep,
+  .animate-celebrate,
+  .animate-ping,
+  .animate-pulse {
+    animation: none !important;
+  }
+}
